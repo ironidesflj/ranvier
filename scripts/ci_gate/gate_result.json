@@ -1,8 +1,8 @@
 {
   "verdict": "PASS",
   "strict": true,
-  "baseDir": "/Users/iron/Documents/deepseek-harness/default-workspace/wt/ranvier-az/src/data",
-  "generatedAt": "2026-11-10T12:45:07.452Z",
+  "baseDir": "/home/runner/work/ranvier/ranvier/src/data",
+  "generatedAt": "2026-12-02T01:23:39.406Z",
   "stats": {
     "totalQuestions": 600,
     "totalRegistry": 600,
