@@ -28,19 +28,20 @@ Which description should the team lead use?`,
   },
   {
     key: "AZ2-002",
+    contentVersion: 2,
     domainCode: 2,
-    stem: `An online retailer runs its storefront in a single Azure region. The solutions architect is designing disaster recovery and wants to base it on the second region that Microsoft explicitly associates with the primary region for cross-region resilience.
+    stem: `An online retailer runs its storefront in an Azure region that Microsoft has explicitly linked with another region. The architect is reviewing options for cross-region disaster recovery.
 
-Which Azure construct is the architect referring to?`,
+What does Microsoft call this relationship?`,
     options: [
-      "Region pairs, where each region is matched with another in the same geography for geo-replication and disaster recovery",
-      "Availability zones, which are groups of datacenters within a region that automatically replicate every resource to a second Azure region",
-      "Sovereign regions, which keep a private copy of a company's resources available for recovery purposes",
-      "Geographies, which automatically mirror all of a region's resources to a second geography for redundancy",
+      "A region pair, a relationship between two Azure regions that certain services use for geo-replication",
+      "An availability zone, a physically separate group of datacenters within a single Azure region",
+      "A sovereign cloud, an isolated Azure environment designed for specific regulatory requirements",
+      "A geography, a data residency boundary that can contain multiple Azure regions",
     ],
     correctIndex: 0,
-    explanationEn: `Most Azure regions are paired with another region in the same geography — for example, West US with East US. The pair supports geo-replication and disaster recovery: some services, such as geo-redundant storage, replicate to the paired region, and pairs are prioritized in recovery sequencing during major outages. Availability zones are groups of datacenters within a single region, not across regions, and they don't replicate resources to another region. Sovereign regions are isolated instances of Azure for compliance purposes, not private recovery copies. Geographies are groupings of regions tied to data-residency boundaries; they don't mirror resources by themselves.`,
-    explanationPt: `A maioria das regiões do Azure é emparelhada com outra região na mesma geografia — por exemplo, West US com East US. O par dá suporte à geo-replicação e à recuperação de desastre: alguns serviços, como o armazenamento com redundância geográfica, replicam para a região parceira, e os pares são priorizados na sequência de recuperação durante interrupções graves. As zonas de disponibilidade são grupos de datacenters dentro de uma única região, não entre regiões, e não replicam recursos para outra região. Regiões soberanas são instâncias isoladas do Azure para fins de conformidade, não cópias privadas de recuperação. As geografias agrupam regiões segundo fronteiras de residência de dados; por si sós, não espelham recursos.`,
+    explanationEn: `Microsoft designates region pairs for some Azure regions. Others have no pair. Some services use the paired region for geo-replication, but pairing alone does not replicate an application or guarantee automatic failover. Availability zones are within a region. A geography is a data residency boundary, and a sovereign cloud serves specific regulatory needs.`,
+    explanationPt: `A Microsoft define pares para algumas regiões do Azure. Outras não têm par. Alguns serviços usam a região parceira para replicação geográfica, mas o pareamento por si só não replica uma aplicação nem garante failover automático. Zonas de disponibilidade ficam dentro de uma região. Uma geografia delimita a residência dos dados, e uma nuvem soberana atende a requisitos regulatórios específicos.`,
     referenceUrl: "https://learn.microsoft.com/en-us/azure/reliability/regions-paired",
     referenceTitle: "Azure region pairs and nonpaired regions — Microsoft Learn",
     difficulty: "EASY",

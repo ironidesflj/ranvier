@@ -1,3 +1,4 @@
+import { publishedRevision } from "./published-revision";
 import { db } from "@/lib/db";
 import { ownerWhere } from "@/lib/session";
 import { toPublicQuestion, ServiceError } from "@/lib/attempt-service";
@@ -183,7 +184,7 @@ export async function drawFlashcards(args: DrawArgs): Promise<FlashcardDrawRespo
     where: { id: { in: queueIds }, enabled: true },
     include: { domain: true },
   });
-  const byId = new Map(questions.map((q) => [q.id, q]));
+  const byId = new Map(questions.map((q) => [q.id, publishedRevision(q)]));
 
   /* v1.10.0 — estados do dono para as cartas sorteadas: as projeções SRS são
      computadas AQUI (mesma matemática de srs.ts, sem persistir) e viajam no
@@ -229,7 +230,8 @@ export async function drawFlashcards(args: DrawArgs): Promise<FlashcardDrawRespo
 // ---------------------------------------------------------------------------
 
 export async function revealFlashcard(questionId: string): Promise<FlashcardRevealResponse> {
-  const question = await db.question.findUnique({ where: { id: questionId } });
+  const row = await db.question.findUnique({ where: { id: questionId } });
+  const question = row && publishedRevision(row);
   if (!question || !question.enabled) throw new ServiceError(404, "Question not found");
 
   const owner = await ownerWhere();
@@ -379,7 +381,8 @@ export async function syncFlashcards(events: FlashcardSyncEvent[], certSlug?: st
 // ---------------------------------------------------------------------------
 
 export async function gradeFlashcard(questionId: string, remembered: boolean): Promise<FlashcardGradeResponse> {
-  const question = await db.question.findUnique({ where: { id: questionId } });
+  const row = await db.question.findUnique({ where: { id: questionId } });
+  const question = row && publishedRevision(row);
   if (!question || !question.enabled) throw new ServiceError(404, "Question not found");
 
   const owner = await ownerWhere();

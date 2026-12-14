@@ -82,6 +82,7 @@ async function main() {
       }
       const qData = {
         domainId: domain.id,
+        ...(q.contentVersion ? { version: q.contentVersion } : {}),
         stem: q.stem,
         options: JSON.stringify(q.options),
         correctIndex: q.correctIndex,

@@ -1,3 +1,4 @@
+import { publishedRevision } from "./published-revision";
 import { db } from "@/lib/db";
 import { ownerWhere } from "@/lib/session";
 import { completedQuestionIds, sortTrailQuestions } from "@/lib/trail-core";
@@ -183,7 +184,7 @@ export async function startAttempt(args: StartArgs): Promise<StartAttemptRespons
     where: { id: { in: selectedIds } },
     include: { domain: true },
   });
-  const byId = new Map(questions.map((q) => [q.id, q]));
+  const byId = new Map(questions.map((q) => [q.id, publishedRevision(q)]));
   const publicQuestions = selectedIds
     .map((id) => byId.get(id))
     .filter((q): q is NonNullable<typeof q> => Boolean(q))
@@ -225,7 +226,8 @@ export async function answerQuestion(attemptId: string, questionId: string, sele
   if (!ids.includes(questionId)) throw new ServiceError(400, "Question is not part of this attempt");
   if (attempt.status === "COMPLETED") throw new ServiceError(400, "Attempt already submitted");
 
-  const question = await db.question.findUnique({ where: { id: questionId } });
+  const row = await db.question.findUnique({ where: { id: questionId } });
+  const question = row && publishedRevision(row);
   if (!question) throw new ServiceError(404, "Question not found");
 
   const correct = selectedIndex === question.correctIndex;
@@ -270,7 +272,7 @@ export async function submitAttempt(attemptId: string): Promise<AttemptResult> {
     where: { id: { in: ids } },
     include: { domain: true },
   });
-  const byId = new Map(questions.map((q) => [q.id, q]));
+  const byId = new Map(questions.map((q) => [q.id, publishedRevision(q)]));
   const answers = await db.attemptAnswer.findMany({ where: { attemptId } });
   const answerByQ = new Map(answers.map((a) => [a.questionId, a]));
 
@@ -376,7 +378,7 @@ export async function getAttemptDetail(attemptId: string): Promise<AttemptDetail
 
   const ids = JSON.parse(attempt.questionIds) as string[];
   const questions = await db.question.findMany({ where: { id: { in: ids } }, include: { domain: true } });
-  const byId = new Map(questions.map((q) => [q.id, q]));
+  const byId = new Map(questions.map((q) => [q.id, publishedRevision(q)]));
   const answers = await db.attemptAnswer.findMany({ where: { attemptId } });
   const answerMap = new Map(answers.map((a) => [a.questionId, a]));
 
