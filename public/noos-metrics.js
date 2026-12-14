@@ -15,7 +15,7 @@
   const valid = params.get("utm_source") === "linkedin" &&
     params.get("utm_medium") === "organic_social" &&
     params.get("utm_campaign") === "az900_fundamentos" &&
-    /^(desafio|explicacao)_(00001|00087|00101|00215)$/.test(variant) &&
+    /^(desafio|explicacao)_(00001|00087|00101|00215)(_direto)?$/.test(variant) &&
     ["utm_source","utm_medium","utm_campaign","utm_content"].every(k => params.getAll(k).length === 1) &&
     (app === "ranvier" || (app === "hub" && location.pathname.endsWith("/q/RAN-AZ900-"+variant.slice(-5)+"/")));
   if (valid && app === "hub") {
