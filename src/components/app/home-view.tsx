@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { ArrowRight, Award, BookOpenCheck, History, Layers, LineChart, Loader2, Play, Route, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { MetricsOption } from "./metrics-option";
 import { useLang } from "@/components/app/language-provider";
 import { useAppStore } from "@/store/app-store";
 import { api } from "@/lib/api-client";
@@ -113,6 +114,10 @@ export function HomeView() {
     <div className="flex-1">
       {/* Aviso de novidades — 1× por usuário a cada versão */}
       <WhatsNewDialog />
+      <details className="mx-auto max-w-6xl px-4 py-2 text-sm">
+        <summary className="cursor-pointer">{lang === "pt" ? "Privacidade e métricas opcionais" : "Privacy and optional metrics"}</summary>
+        <MetricsOption lang={lang} />
+      </details>
 
       {/* Hero + bilhete */}
       <section className="border-b">
