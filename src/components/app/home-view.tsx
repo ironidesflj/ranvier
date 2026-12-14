@@ -87,6 +87,7 @@ export function HomeView() {
     mutationFn: () => api.startAttempt({ certSlug: cert?.slug ?? certSlug, mode: "EXAM" }),
     onSuccess: (res) => {
       toast.success(t.toast.started);
+      window.dispatchEvent(new CustomEvent("noos:metrics", {detail:{type:"start"}}));
       navigate("exam", { attemptId: res.attemptId });
     },
     onError: () => toast.error(t.toast.error),

@@ -82,6 +82,7 @@ export function StudyView() {
       }),
     onSuccess: (res, vars) => {
       setSession(res);
+      window.dispatchEvent(new CustomEvent("noos:metrics", {detail:{type:"study"}}));
       setIndex(0);
       setAnswers({});
       setPick(null);
@@ -148,6 +149,7 @@ export function StudyView() {
         referenceUrl: res.referenceUrl ?? null,
         referenceTitle: res.referenceTitle ?? null,
       };
+      window.dispatchEvent(new CustomEvent("noos:metrics",{detail:{type:"answer",q:question.publicId,ok:feedback.correct}}));
       setAnswers((prev) => ({ ...prev, [question.id]: { selected: displayPick, feedback } }));
     } catch {
       toast.error(t.toast.error);
