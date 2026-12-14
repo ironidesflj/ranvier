@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
@@ -113,6 +114,7 @@ export default function RootLayout({
         className={`${instrumentSans.variable} ${plexMono.variable} ${newsreader.variable} antialiased bg-background text-foreground min-h-screen`}
       >
         <Providers>{children}</Providers>
+        <Script src="/noos-metrics.js" strategy="afterInteractive" />
       </body>
     </html>
   );

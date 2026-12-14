@@ -1,5 +1,6 @@
 "use client";
 
+import { MetricsOption } from "./metrics-option";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "next-themes";
@@ -73,6 +74,7 @@ export function SettingsView() {
       </header>
 
       <div className="space-y-8">
+        <MetricsOption lang={lang} />
         {/* Idioma */}
         <section className="border-t pt-5">
           <h2 className="mb-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">

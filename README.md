@@ -61,3 +61,5 @@ Code under MIT. Question bank and content under CC BY-SA 4.0.
 - No third-party analytics or advertising cookies. Session cookies are httpOnly and same-site.
 - You can export/delete your data from the app; for deletion requests, use the contact in the app's About page.
 - This project is independent and not affiliated with Databricks, Microsoft or Pearson VUE.
+
+Optional first-party usage metrics are disabled by default. Enable or erase them in Settings. This does not affect stored progress.

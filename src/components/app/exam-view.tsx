@@ -115,6 +115,7 @@ export function ExamView() {
     mutationFn: (id: string) => api.submit(id),
     onSuccess: (_res, id) => {
       submittedRef.current = true;
+      window.dispatchEvent(new CustomEvent("noos:metrics", {detail:{type:"finish"}}));
       toast.success(t.toast.submitted);
       void queryClient.invalidateQueries({ queryKey: ["progress"] });
       void queryClient.invalidateQueries({ queryKey: ["attempts"] });
