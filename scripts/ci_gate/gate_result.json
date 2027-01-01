@@ -1,8 +1,8 @@
 {
   "verdict": "PASS",
   "strict": true,
-  "baseDir": "/Users/iron/Documents/deepseek-harness/default-workspace/wt/ranvier-az/src/data",
-  "generatedAt": "2026-11-10T12:45:07.452Z",
+  "baseDir": "/home/runner/work/ranvier/ranvier/src/data",
+  "generatedAt": "2027-01-01T14:35:55.618Z",
   "stats": {
     "totalQuestions": 600,
     "totalRegistry": 600,
@@ -143,8 +143,8 @@
           "3": 71
         },
         "lengthBias": {
-          "pctCorrectLongest": 28.7,
-          "correctLongestCount": 86,
+          "pctCorrectLongest": 29,
+          "correctLongestCount": 87,
           "meanCorrectLen": 16,
           "meanDistractorLen": 15,
           "flaggedQuestions": [
@@ -166,6 +166,7 @@
             "AZ1-059",
             "AZ1-064",
             "AZ1-065",
+            "AZ2-002",
             "AZ2-003",
             "AZ2-005",
             "AZ2-006",
@@ -250,8 +251,8 @@
       "3": 139
     },
     "lengthBias": {
-      "pctCorrectLongest": 23.7,
-      "correctLongestCount": 142,
+      "pctCorrectLongest": 23.8,
+      "correctLongestCount": 143,
       "flaggedQuestions": [
         "S1-004",
         "S1-009",
@@ -345,6 +346,7 @@
         "AZ1-070",
         "AZ1-075",
         "AZ1-081",
+        "AZ2-002",
         "AZ2-004",
         "AZ2-005",
         "AZ2-010",
